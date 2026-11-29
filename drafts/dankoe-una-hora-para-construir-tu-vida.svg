@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#ead9bd"/><stop offset="1" stop-color="#c5a77d"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e6b66f"/><stop offset="1" stop-color="#8d6044"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#e8b969"/></radialGradient>
+ <linearGradient id="vinyl" x2="1" y2="1"><stop stop-color="#25211d"/><stop offset=".5" stop-color="#080808"/><stop offset="1" stop-color="#3b3024"/></linearGradient>
+</defs>
+<rect width="1200" height="1200" fill="#17110d"/>
+<rect x="110" y="95" width="900" height="1010" rx="12" fill="#090807" opacity=".45"/>
+<rect x="95" y="80" width="900" height="1010" rx="8" fill="url(#paper)"/>
+<rect x="165" y="150" width="760" height="760" fill="url(#sky)"/>
+<circle cx="545" cy="535" r="155" fill="url(#sun)"/>
+<path d="M165 650 L300 570 420 620 545 520 660 610 790 550 925 640 V910 H165Z" fill="#72533d"/>
+<path d="M165 730 L315 650 435 690 590 610 725 690 845 625 925 700 V910 H165Z" fill="#49382b"/>
+<path d="M165 810 L345 700 485 770 650 690 795 770 925 710 V910 H165Z" fill="#29231e"/>
+<rect x="165" y="150" width="760" height="760" fill="none" stroke="#f4e3c8" stroke-opacity=".5" stroke-width="3"/>
+<circle cx="925" cy="585" r="355" fill="url(#vinyl)" stroke="#6b543b" stroke-width="5"/>
+<circle cx="925" cy="585" r="300" fill="none" stroke="#8c806f" stroke-opacity=".28" stroke-width="2"/>
+<circle cx="925" cy="585" r="245" fill="none" stroke="#8c806f" stroke-opacity=".22" stroke-width="2"/>
+<circle cx="925" cy="585" r="190" fill="none" stroke="#8c806f" stroke-opacity=".2" stroke-width="2"/>
+<circle cx="925" cy="585" r="76" fill="#d2b17b"/>
+<circle cx="925" cy="585" r="12" fill="#17110d"/>
+<text x="165" y="990" fill="#2a2119" font-family="Georgia,serif" font-size="54" letter-spacing="3">UNA HORA</text>
+<text x="165" y="1045" fill="#2a2119" font-family="Georgia,serif" font-size="30" letter-spacing="7">PARA CONSTRUIR TU PROPIA VIDA</text>
+</svg>
