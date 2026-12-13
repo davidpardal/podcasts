@@ -70,7 +70,7 @@
       '<section><h3>Calendarios iCal</h3><div id="s-cals">' + (s.calendars || []).map(function (c, i) { return calRow(c, i, shownPeople); }).join('') + '</div>' +
       '<button class="btn btn--ghost" data-add-cal>+ Añadir calendario</button>' +
       '<div class="set-row"><input class="set-in" id="s-proxy" value="' + esc(s.proxy || '') + '" placeholder="Proxy CORS (opcional), termina en ?url=" spellcheck="false"></div>' +
-      '<p class="set-note">Google Calendar → Configuración → tu calendario → «Dirección secreta en formato iCal». Google no deja leerla desde el navegador: hace falta un proxy (ver README).</p></section>' +
+      '<p class="set-note">iCloud privado → pega el código icloud:… de icloud.py en el campo de URL. Nunca pegues la contraseña aquí.<br>Google Calendar → Configuración → tu calendario → «Dirección secreta en formato iCal». Google no deja leerla desde el navegador: hace falta un proxy (ver README).</p></section>' +
 
       '<section><h3>Fotos</h3><textarea class="set-ta" id="s-photos" rows="3" placeholder="Una URL de foto por línea (si lo dejas vacío, fotos de ejemplo)">' + esc((s.photos || []).join('\n')) + '</textarea></section>' +
 
@@ -194,3 +194,4 @@
     });
   };
 })();
+
