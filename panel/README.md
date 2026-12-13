@@ -43,3 +43,24 @@ python3 tests/test_panel.py
 ```
 
 Las capturas de `capturas/` usan solo datos de ejemplo. `capturas/original/` son del original, para comparar.
+
+
+## iCloud privado (solo lectura)
+
+En el equipo que muestra Panel, desde la carpeta panel, usa Python 3.11 o posterior.
+Crea el entorno virtual fuera de la carpeta servida. Ejemplo para macOS y Linux.
+
+```sh
+python3 -m venv "$HOME/.venvs/panel"
+"$HOME/.venvs/panel/bin/python" -m pip install caldav==2.1.2
+"$HOME/.venvs/panel/bin/python" icloud.py
+```
+
+1. En [Cuenta de Apple](https://account.apple.com/), en Inicio de sesión y seguridad, genera una contraseña específica de app para Panel. Requiere autenticación de doble factor.
+2. Introduce el correo y esa contraseña solo en la terminal. Selecciona los calendarios por número. La selección limita lo que sirve Panel, aunque la credencial de Apple puede tener más permisos.
+3. Abre http://127.0.0.1:8080 en ese equipo. Mantén pulsado el reloj y añade una fila en Calendarios iCal por cada calendario. Pega el código completo `icloud:…` en la URL, asigna la persona y guarda. Para Google puedes mantener `/proxy?url=`.
+4. Comprueba en Ajustes el estado de la carga y contrasta una cita conocida. Se actualiza cada 15 minutos. Las citas creadas en Panel siguen siendo locales.
+
+Mantén el proceso abierto. Al reiniciarlo vuelve a identificarte y elige los mismos calendarios para conservar los códigos. Solo se escucha en el propio equipo. Para otra tablet hace falta una conexión privada como un túnel SSH al puerto 8080. No expongas el puerto a Internet.
+
+Usa un perfil de navegador de confianza. Con iCloud activo, Panel mantiene la agenda remota en memoria y desactiva su caché persistente, también para Google. Los ajustes y códigos siguen en localStorage. Para retirar el acceso, detén el servidor, revoca la contraseña en Apple y borra los datos del sitio (esto elimina también los ajustes y listas locales).

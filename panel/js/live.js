@@ -117,6 +117,18 @@
     return out;
   }
   function fetchICS(url, proxy) {
+    if (url.startsWith('icloud:')) {
+      if (!/^icloud:[a-f0-9]{16}$/.test(url)) return Promise.reject(new Error('Código de iCloud incorrecto'));
+      return fetch('/icloud/' + url.slice(7), {
+        headers: { 'X-Panel': 'icloud' }, credentials: 'omit', cache: 'no-store', redirect: 'error'
+      }).then(function (r) {
+        if (!r.ok) throw new Error('iCloud HTTP ' + r.status + ' · revisa icloud.py');
+        return r.text();
+      }).then(function (t) {
+        if (!/BEGIN:VCALENDAR/.test(t)) throw new Error('Abre Panel desde icloud.py');
+        return t;
+      });
+    }
     var target = proxy ? proxy + encodeURIComponent(url) : url;
     return fetch(target, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -126,18 +138,19 @@
   }
   var realCals = function () { return (CFG.calendars || []).filter(function (c) { return c.url && String(c.url).trim(); }); };
   var calEvents = null;
+  function privateFeed() { return realCals().some(function (c) { return String(c.url).trim().startsWith('icloud:'); }); }
   function reviveEvents(list) { return (list || []).map(function (e) { return Object.assign({}, e, { start: new Date(e.start), end: new Date(e.end) }); }); }
   function loadCalendars() {
     var cals = realCals();
     if (!cals.length) { calEvents = null; return Promise.resolve(); }
-    if (!calEvents) calEvents = reviveEvents(store.get('cache.events', null)) || null;
+    if (!calEvents && !privateFeed()) calEvents = reviveEvents(store.get('cache.events', null)) || null;
     if (typeof ICAL === 'undefined') { App.liveStatus.calendars = 'Falta ical.js'; return Promise.resolve(); }
     var rs = App.addDays(App.dayStart(new Date()), -45), re = App.addDays(App.dayStart(new Date()), 75), all = [], errs = [];
     return Promise.all(cals.map(function (c) {
       return fetchICS(String(c.url).trim(), (CFG.proxy || '').trim()).then(function (t) { all = all.concat(parseICS(t, c, rs, re)); })
         .catch(function (e) { errs.push(c.name + ': ' + e.message); });
     })).then(function () {
-      if (errs.length < cals.length) { calEvents = all; store.set('cache.events', all); }
+      if (errs.length < cals.length) { calEvents = all; store.set('cache.events', privateFeed() ? [] : all); }
       App.liveStatus.calendars = errs.length ? errs.join(' · ') : 'ok (' + all.length + ' citas)';
     });
   }
@@ -207,9 +220,10 @@
     });
   };
   // Primero lo que haya en caché (arranque sin red), luego refresco
-  if (realCals().length) { calEvents = reviveEvents(store.get('cache.events', null)); if (!calEvents.length) calEvents = null; }
+  if (realCals().length && !privateFeed()) { calEvents = reviveEvents(store.get('cache.events', null)); if (!calEvents.length) calEvents = null; }
   rebuildEvents();
   presence();
   App.on('ready', function () { App.refreshLive(false); setInterval(function () { App.refreshLive(false); }, 15 * 60000); });
   App.on('minute', function () { presence(); });
 })();
+
